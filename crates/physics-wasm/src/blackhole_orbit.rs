@@ -578,4 +578,38 @@ mod tests {
         run(&mut sim);
         assert_eq!(sim.status(), 2, "r = {}", sim.r());
     }
+
+    /// The lab's presets (apps/web/src/lib/modules/blackhole-orbits/params.ts): start radius and
+    /// launch speed, and what each must do. Keep the two lists in step.
+    #[test]
+    fn the_presets_do_what_their_summaries_say() {
+        // (r0, launch, expected status, expected exact periapsis advance if any)
+        let presets: [(&str, f64, f64, u8); 7] = [
+            ("circular at 10M", 10.0, 1.0, 0),
+            ("just outside the ISCO", 6.5, 1.03, 0),
+            ("inside the ISCO", 5.0, 0.95, 1),
+            ("zoom-whirl", 38.75, 0.59516, 0),
+            ("strong-field ellipse", 24.0, 0.78174, 0),
+            ("weak-field Mercury", 1250.0, 0.89479, 0),
+            ("radial plunge", 10.0, 0.0, 1),
+        ];
+        for (name, r0, launch, status) in presets {
+            let mut sim = BlackHoleOrbitSim::new(r0, launch, 0, 1e-10, 0.01, 5.0, 1);
+            let (p, e, adv) = (
+                sim.semi_latus_rectum(),
+                sim.eccentricity(),
+                sim.exact_advance(),
+            );
+            run(&mut sim);
+            println!(
+                "{name}: p {p:.4} e {e:.4} exact advance {adv:.5} rad; status {} after {} periapsis passages, tau {:.1}, measured {:.5}",
+                sim.status(),
+                sim.periapsis_count(),
+                sim.tau(),
+                sim.measured_advance()
+            );
+            assert_eq!(sim.status(), status, "{name}");
+            assert!(sim.finished());
+        }
+    }
 }
