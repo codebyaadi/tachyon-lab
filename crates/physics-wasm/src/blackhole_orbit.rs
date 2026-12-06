@@ -14,6 +14,8 @@ const MAX_STEPS_PER_CALL: u32 = 50_000;
 const M: f64 = 1.0;
 /// The Newtonian orbit is cut off when it gets this close to the centre (it falls into a point).
 const NEWTON_R_MIN: f64 = 0.02;
+/// Largest azimuth one adaptive step may sweep (radians), for a smooth drawn path.
+const MAX_STEP_PHI: f64 = 0.04;
 /// The fastest local speed a launch can have (in units of c).
 const MAX_LOCAL_SPEED: f64 = 0.9999;
 
@@ -187,6 +189,8 @@ impl BlackHoleOrbitSim {
         };
         let r_escape = 8.0 * self.r0 + 60.0;
         self.orbit = Orbit::new(geo, self.r0, 0.0, m, r_escape);
+        // Short enough arcs that the drawn path looks round, not polygonal.
+        self.orbit.max_dphi = MAX_STEP_PHI;
 
         self.n_y = [
             self.r0,

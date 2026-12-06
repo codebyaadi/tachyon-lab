@@ -258,6 +258,9 @@ pub struct Periapsis {
 /// periapsis (to measure the advance), and stops at the horizon or at the escape radius.
 pub struct Orbit {
     pub geo: Geodesic,
+    /// Largest azimuth (radians) one adaptive step may sweep, so a plot of the steps looks smooth.
+    /// Unlimited by default; the accuracy of the adaptive method does not need it.
+    pub max_dphi: f64,
     method: Method,
     dp: DormandPrince,
     rk4: Rk4,
@@ -296,6 +299,7 @@ impl Orbit {
         let y = [r0, 0.0, rdot0, 0.0];
         Self {
             geo,
+            max_dphi: f64::INFINITY,
             method,
             dp: DormandPrince::new(4, rtol, atol),
             rk4: Rk4::new(4),
@@ -377,7 +381,12 @@ impl Orbit {
                 self.tau += h;
             }
             Method::Dopri { .. } => loop {
-                let mut h = self.h.min(limit);
+                let sweep = if self.geo.l > 0.0 {
+                    self.max_dphi * r * r / self.geo.l
+                } else {
+                    f64::INFINITY
+                };
+                let mut h = self.h.min(limit).min(sweep);
                 let mut tau = self.tau;
                 if self.dp.try_step(&self.geo, &mut tau, &mut self.y, &mut h) {
                     self.tau = tau;
