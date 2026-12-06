@@ -52,12 +52,11 @@ Tachyon Lab only works if you can trust it, so every solver is checked against a
 | 1D wavefunction              | Split-step   | Norm after 400 steps through a barrier with a step four times too large | |1 − ‖ψ‖²| < 1e-12                          | ✅     |
 | 1D wavefunction              | Split-step   | Free Gaussian width σ(t) vs the analytic spreading; centre vs x₀ + k₀t | rel. error < 1e-5; abs. error < 1e-6                | ✅     |
 | 1D wavefunction              | Split-step   | The Gaussian saturates σₓσₚ = ½ at the start and exceeds it after spreading | abs. error < 1e-6                              | ✅     |
-| 1D wavefunction              | Split-step   | Coherent state in a harmonic well: ⟨x⟩(t) vs x₀ cos(ωt)            | abs. error < 1e-3 (N = 1024)                           | 🔜     |
+| 1D wavefunction              | Split-step   | Coherent state in a harmonic well (ω = 1, x₀ = 2, three periods, dt = 0.005): ⟨x⟩(t) vs x₀ cos(ωt), ⟨p⟩ vs −x₀ω sin(ωt), width vs 1/√(2ω) | abs. error < 1e-3 (N = 1024); measured 4e-5, 4e-5, 2e-6 | ✅     |
 | 1D wavefunction              | Imaginary time | Harmonic-oscillator energies Eₙ = (n + ½)ħω, n ≤ 3               | abs. error < 1e-5                                      | ✅     |
 | 1D wavefunction              | Imaginary time | Hard-walled box (V = 100) levels vs the exact square-well roots, n ≤ 3; the roots tend to n²π²/(2a²) as V → ∞ | rel. error < 2e-3; < 1e-3 | ✅ |
 | 1D wavefunction              | Scattering   | Transmitted share vs momentum-averaged analytic T, rectangular barrier; and a step above its energy | abs. error < 0.01·T + 0.002; < 0.01 | ✅     |
 | 1D wavefunction              | Split-step   | Ground-state ⟨E⟩ stays at ½ω and the density does not move over 2000 steps | abs. error < 1e-4; < 1e-3                        | ✅     |
-| 1D wavefunction              | Scattering   | Numerical T vs momentum-averaged analytic T, rectangular barrier   | abs. error < 0.01                                      | 🔜     |
 | Qubit & Bloch sphere         | Matrix       | Gate identities (H² = I, HZH = X, HXH = Z, S² = Z, T² = S, XY = iZ) | error < 1e-12                                       | ✅     |
 | Qubit & Bloch sphere         | Matrix       | Every gate's matrix agrees with its rotation of the Bloch sphere (up to global phase) | error < 1e-12                          | ✅     |
 | Qubit & Bloch sphere         | Matrix       | Pure states stay pure (|r| = 1) through 200 gates; H·T·H gives P(0) = cos²(π/8) | error < 1e-12                          | ✅     |
