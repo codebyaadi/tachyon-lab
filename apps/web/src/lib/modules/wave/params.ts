@@ -153,7 +153,7 @@ export const PRESETS: Preset<WaveParams>[] = [
 		id: 'thick-barrier',
 		label: 'A barrier twice as thick',
 		summary:
-			'The tunnelling setup with width 4 instead of 2: a single wave of k₀ = 1 would pass with probability 0.0076, about 21 times less than for width 2, and under 1% of the packet gets through. Thickness acts through an exponential, not a ratio.',
+			'The tunnelling setup with width 4 instead of 2 (snapped to 4.22): a single wave of k₀ = 1 would pass with probability 0.0054, about 28 times less than the 0.150 at the snapped width 2.03, and only 0.8% of the packet gets through. Thickness acts through an exponential, not a ratio.',
 		params: { potential: 'barrier', k0: 1, sigma: 6, start: -40, v0: 0.8, width: 4, show: 'density' },
 		misconception: true
 	},
@@ -161,8 +161,8 @@ export const PRESETS: Preset<WaveParams>[] = [
 		id: 'narrow-packet-barrier',
 		label: 'A narrow packet at the barrier',
 		summary:
-			'σ = 1.5 sends a wide mix of wave numbers at the barrier, so the transmitted share (about 22%) is well above the 15% of a single wave of k₀ = 1.',
-		params: { potential: 'barrier', k0: 1, sigma: 1.5, start: -40, v0: 0.8, width: 2, show: 'density' },
+			'σ = 2.5 sends a wider mix of wave numbers at the barrier, so the transmitted share (about 18.5%) is above the 15% of a single wave of k₀ = 1. A much narrower packet would wrap around the lab’s periodic grid before the run ends.',
+		params: { potential: 'barrier', k0: 1, sigma: 2.5, start: -40, v0: 0.8, width: 2, show: 'density' },
 		misconception: true
 	},
 	{

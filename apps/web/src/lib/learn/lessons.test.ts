@@ -922,14 +922,16 @@ describe('batch 1 lessons: drag, phase-space, scattering-tunneling', () => {
 		const aLab = 13 * 0.15625;
 		expect(barrierT(1, 0.8, aLab)).toBeCloseTo(0.15, 2);
 		expect(packetAverage((k) => barrierT(k, 0.8, aLab), 1, 6)).toBeCloseTo(0.156, 3);
-		// thick-barrier preset: width 4 snaps to 26 cells, plane wave 0.0069, packet average about 0.010
-		expect(barrierT(1, 0.8, 26 * 0.15625)).toBeCloseTo(0.0069, 4);
-		// (the lab reads 0.008 here: the average is close, but this tail is sensitive, so only the size is checked)
-		expect(packetAverage((k) => barrierT(k, 0.8, 26 * 0.15625), 1, 6)).toBeCloseTo(0.008, 2);
-		// narrow packet: sigma = 1.5. The lab reads 0.219 against 0.150 for one wave; the average is 0.235 (within 2 points)
-		const narrow = packetAverage((k) => barrierT(k, 0.8, aLab), 1, 1.5);
-		expect(Math.abs(narrow - 0.219)).toBeLessThan(0.02);
-		expect(narrow).toBeGreaterThan(1.4 * barrierT(1, 0.8, aLab));
+		// thick-barrier preset: width 4 snaps to 27 cells (4.22). One wave passes 0.0054; the packet average
+		// is 0.0082 and the lab (read at t = 70, and checked in the Rust test) gives 0.0081
+		const aThick = 27 * 0.15625;
+		expect(barrierT(1, 0.8, aThick)).toBeCloseTo(0.0054, 4);
+		expect(packetAverage((k) => barrierT(k, 0.8, aThick), 1, 6)).toBeCloseTo(0.0082, 4);
+		expect(barrierT(1, 0.8, aLab) / barrierT(1, 0.8, aThick)).toBeCloseTo(27.6, 1);
+		// narrower packet: sigma = 2.5 averages to 0.186 (lab 0.185) against 0.150 for one wave
+		const narrow = packetAverage((k) => barrierT(k, 0.8, aLab), 1, 2.5);
+		expect(narrow).toBeCloseTo(0.186, 3);
+		expect(narrow).toBeGreaterThan(1.2 * barrierT(1, 0.8, aLab));
 		// step preset: packet average is within a fraction of a percent of the single-wave value
 		expect(packetAverage((k) => stepT(k, 1.2), 2, 8)).toBeCloseTo(0.948, 3);
 		// total reflection: below the step the wave number is imaginary, so no transmission
