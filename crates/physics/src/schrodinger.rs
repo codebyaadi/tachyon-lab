@@ -587,6 +587,48 @@ mod tests {
     }
 
     #[test]
+    fn a_displaced_ground_state_swings_as_a_coherent_state() {
+        // V = ½ω²x² with ħ = m = 1. A Gaussian of the ground-state width σ = 1/√(2ω),
+        // displaced to x₀ and released at rest, keeps its shape and swings exactly:
+        // ⟨x⟩ = x₀ cos ωt, ⟨p⟩ = −x₀ω sin ωt, σ constant.
+        let (n, l) = (1024, 40.0);
+        let (omega, x0) = (1.0_f64, 2.0_f64);
+        let sigma = 1.0 / (2.0 * omega).sqrt();
+        let mut w = Wave1D::new(n, l);
+        w.set_potential(|x| 0.5 * omega * omega * x * x);
+        w.set_gaussian(x0, sigma, 0.0);
+        let dt = 0.005;
+        w.set_dt(dt);
+        // Three full periods, sampled every 20 steps.
+        let period = 2.0 * std::f64::consts::PI / omega;
+        let total = (3.0 * period / dt).ceil() as usize;
+        let (mut worst_x, mut worst_s, mut worst_p, mut worst_edge) =
+            (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
+        let mut done = 0;
+        while done < total {
+            let t = w.t;
+            let want_x = x0 * (omega * t).cos();
+            let want_p = -x0 * omega * (omega * t).sin();
+            worst_x = worst_x.max((w.mean_x() - want_x).abs());
+            worst_s = worst_s.max((w.std_x() - sigma).abs());
+            worst_p = worst_p.max((w.momentum_moments().0 - want_p).abs());
+            worst_edge = worst_edge.max(w.density(0)).max(w.density(n - 1));
+            w.steps(20);
+            done += 20;
+        }
+        println!(
+            "coherent state: worst |Δ⟨x⟩| = {worst_x:e}, |Δσ| = {worst_s:e}, |Δ⟨p⟩| = {worst_p:e}, edge density {worst_edge:e}"
+        );
+        assert!(
+            worst_edge < 1e-12,
+            "density reached the box edge: {worst_edge}"
+        );
+        assert!(worst_x < 1e-3, "⟨x⟩ off by {worst_x}");
+        assert!(worst_s < 1e-3, "width drifted by {worst_s}");
+        assert!(worst_p < 1e-3, "⟨p⟩ off by {worst_p}");
+    }
+
+    #[test]
     fn box_levels_match_the_exact_square_well_and_the_infinite_well_limit() {
         // A box of width a = 4 with walls of height 100, on a grid fine enough to resolve the wall's
         // penetration depth 1/√(2V₀) = 0.07.
