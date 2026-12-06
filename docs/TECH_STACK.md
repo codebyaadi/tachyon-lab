@@ -113,7 +113,8 @@ The array view into WASM memory (`Float64Array` over `memory.buffer`) is uploade
 tachyon-lab/
 ├─ crates/
 │  ├─ physics/            # pure Rust, no wasm deps: ode/ (Euler, semi-implicit Euler, RK4, Verlet), analytic,
-│  │                      # projectile, oscillator, pendulum, coupled, kepler, qubit, schrodinger (FFT + split-step)
+│  │                      # projectile, oscillator, pendulum, coupled, kepler, gr (Schwarzschild geodesics), qubit,
+│  │                      # schrodinger (FFT + split-step)
 │  └─ physics-wasm/       # thin wasm-bindgen layer: one *Sim struct per lab, history buffers read via *_ptr()
 ├─ apps/web/              # SvelteKit app (fully prerendered)
 │  ├─ static/_headers     # COOP/COEP (SharedArrayBuffer) and cache headers for Cloudflare

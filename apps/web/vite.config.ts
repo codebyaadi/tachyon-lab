@@ -35,7 +35,9 @@ export default defineConfig({
 				runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
 			},
 			// Fully static, prerendered site.
-			adapter: adapter({ fallback: '404.html' })
+			adapter: adapter({ fallback: '404.html' }),
+			// Preview labs are prerendered although nothing links to them yet (their lessons are still to come).
+			prerender: { entries: ['*', '/lab/blackhole-orbits'] }
 		})
 	]),
 	worker: { format: 'es' },

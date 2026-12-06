@@ -2,6 +2,7 @@
 //! history buffers; JavaScript reads the buffers directly through views on
 //! WebAssembly memory (`*_ptr` + `len`), so nothing is copied per frame.
 
+mod blackhole_orbit;
 mod coupled;
 mod decay;
 mod orbit;
@@ -11,6 +12,7 @@ mod projectile;
 mod qubit;
 mod wave;
 
+pub use blackhole_orbit::BlackHoleOrbitSim;
 pub use coupled::CoupledSim;
 pub use decay::DecaySim;
 pub use orbit::OrbitSim;

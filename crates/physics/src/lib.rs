@@ -8,6 +8,7 @@
 
 pub mod analytic;
 pub mod coupled;
+pub mod gr;
 pub mod kepler;
 pub mod ode;
 pub mod oscillator;
