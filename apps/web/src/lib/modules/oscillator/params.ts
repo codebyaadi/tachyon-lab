@@ -120,6 +120,26 @@ export const PRESETS: Preset<OscillatorParams>[] = [
 		misconception: true
 	},
 	{
+		id: 'phase-ellipse',
+		label: 'The phase-space ellipse',
+		summary:
+			'No damping, ω₀ = 2 rad/s, start at x = 1 m at rest: the state circles an ellipse 1 m wide and 2 m/s tall, clockwise, once every 3.14 s.',
+		params: { zeta: 0, force: 0, omega0: 2, x0: 1, v0: 0, method: 'rk4', dt: 0.02, view: 'phase' }
+	},
+	{
+		id: 'damped-spiral',
+		label: 'A damped oscillator spirals in',
+		summary: 'Light damping (ζ = 0.1): the loop shrinks into the origin, so the area of the state cloud shrinks too.',
+		params: { zeta: 0.1, force: 0, omega0: 2, x0: 1, v0: 0, method: 'rk4', dt: 0.02, view: 'phase' }
+	},
+	{
+		id: 'semi-implicit-keeps-area',
+		label: 'Semi-implicit Euler keeps the loop',
+		summary:
+			'The same large step as the Euler preset, but the loop stays bounded: this method preserves phase-space area exactly, so energy cannot grow without limit.',
+		params: { zeta: 0, force: 0, omega0: 2, method: 'semi', dt: 0.1, view: 'phase' }
+	},
+	{
 		id: 'euler-energy-growth',
 		label: 'Euler adds energy',
 		summary:

@@ -712,6 +712,45 @@ mod tests {
         assert!((at_k0 - expected).abs() < 0.03, "{at_k0} vs {expected}");
     }
 
+    /// The wave lab's own grid (1024 cells over 160, dt 0.02) read at t = 70: the transmitted share
+    /// of a packet equals the plane-wave transmission averaged over |φ(k)|², whose width is 1/(2σ).
+    #[test]
+    fn the_wave_labs_barrier_presets_match_the_averaged_transmission() {
+        let (n, len, v0, k0) = (1024usize, 160.0, 0.8, 1.0);
+        let dx = len / n as f64;
+        // (σ, barrier cells): the wave lab's tunnelling preset, the thick barrier and a narrow packet.
+        for (sigma, cells) in [(6.0, 13.0), (6.0, 27.0), (2.5, 13.0)] {
+            let a = cells * dx;
+            let mut w = Wave1D::new(n, len);
+            w.set_potential(|x| if x.abs() < 0.5 * a { v0 } else { 0.0 });
+            w.set_dt(0.02);
+            w.set_gaussian(-40.0, sigma, k0);
+            while w.t < 70.0 {
+                w.step();
+            }
+            let right = w.probability_between(0.5 * a, 0.5 * len);
+            let sk = 1.0 / (2.0 * sigma);
+            let (mut num, mut den) = (0.0, 0.0);
+            let m = 4000;
+            for i in 0..=m {
+                let k = k0 - 8.0 * sk + 16.0 * sk * i as f64 / m as f64;
+                let weight = (-((k - k0) * (k - k0)) / (2.0 * sk * sk)).exp();
+                let t = if k > 0.0 {
+                    exact::barrier_transmission(k, v0, a)
+                } else {
+                    0.0
+                };
+                num += weight * t;
+                den += weight;
+            }
+            let expected = num / den;
+            assert!(
+                (right - expected).abs() < 0.01 * expected + 1e-4,
+                "σ = {sigma}, {cells} cells: transmitted {right} vs averaged {expected}"
+            );
+        }
+    }
+
     #[test]
     fn a_packet_hitting_a_step_splits_as_the_formula_says() {
         // Energy above the step (k = 2, E = 2, step 1.2): part is reflected, part transmitted.

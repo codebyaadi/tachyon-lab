@@ -12,7 +12,10 @@ export const LABS: LabInfo[] = [
 		href: '/lab/projectile',
 		title: 'Projectile motion',
 		blurb: 'Launch it with or without air drag, predict the landing point, and compare three integrators.',
-		lessons: [{ href: '/learn/classical/projectile-motion', title: 'Projectile motion' }]
+		lessons: [
+			{ href: '/learn/classical/projectile-motion', title: 'Projectile motion' },
+			{ href: '/learn/classical/drag', title: 'Drag and terminal velocity' }
+		]
 	},
 	{
 		href: '/lab/oscillator',
@@ -21,7 +24,8 @@ export const LABS: LabInfo[] = [
 		lessons: [
 			{ href: '/learn/classical/simple-harmonic-motion', title: 'Simple harmonic motion' },
 			{ href: '/learn/classical/damped-oscillations', title: 'Damped oscillations' },
-			{ href: '/learn/classical/driven-oscillations-resonance', title: 'Driven oscillations and resonance' }
+			{ href: '/learn/classical/driven-oscillations-resonance', title: 'Driven oscillations and resonance' },
+			{ href: '/learn/classical/phase-space', title: 'Phase space: seeing the whole motion at once' }
 		]
 	},
 	{
@@ -65,7 +69,10 @@ export const LABS: LabInfo[] = [
 		title: 'A wave packet on a line',
 		blurb:
 			'Release a quantum particle and watch it spread, bounce off a wall, and tunnel through a barrier it cannot climb.',
-		lessons: [{ href: '/learn/quantum/schrodinger-equation', title: 'The Schrödinger equation' }]
+		lessons: [
+			{ href: '/learn/quantum/schrodinger-equation', title: 'The Schrödinger equation' },
+			{ href: '/learn/quantum/scattering-tunneling', title: 'Scattering and quantum tunnelling' }
+		]
 	},
 	{
 		href: '/lab/decay',
