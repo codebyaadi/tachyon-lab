@@ -130,6 +130,13 @@ export const PRESETS: Preset<PendulumParams>[] = [
 		misconception: true
 	},
 	{
+		id: 'near-separatrix',
+		label: 'Just inside the separatrix',
+		summary:
+			'From 5° with a start speed of 5.9 rad/s, just under the critical 6 rad/s, the pendulum still swings, out to about 160° and very slowly near the top.',
+		params: { theta0: 5, v0: 5.9, omega0: 3, zeta: 0, force: 0, view: 'phase' }
+	},
+	{
 		id: 'spinning',
 		label: 'Spinning over the top',
 		summary:

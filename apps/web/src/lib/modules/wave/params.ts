@@ -150,6 +150,37 @@ export const PRESETS: Preset<WaveParams>[] = [
 		misconception: true
 	},
 	{
+		id: 'thick-barrier',
+		label: 'A barrier twice as thick',
+		summary:
+			'The tunnelling setup with width 4 instead of 2: a single wave of k₀ = 1 would pass with probability 0.0076, about 21 times less than for width 2, and under 1% of the packet gets through. Thickness acts through an exponential, not a ratio.',
+		params: { potential: 'barrier', k0: 1, sigma: 6, start: -40, v0: 0.8, width: 4, show: 'density' },
+		misconception: true
+	},
+	{
+		id: 'narrow-packet-barrier',
+		label: 'A narrow packet at the barrier',
+		summary:
+			'σ = 1.5 sends a wide mix of wave numbers at the barrier, so the transmitted share (about 22%) is well above the 15% of a single wave of k₀ = 1.',
+		params: { potential: 'barrier', k0: 1, sigma: 1.5, start: -40, v0: 0.8, width: 2, show: 'density' },
+		misconception: true
+	},
+	{
+		id: 'step-partial-reflection',
+		label: 'A step below the packet energy',
+		summary:
+			'Energy 2 against a step of 1.2: a ball would always pass, but about 5% of the packet reflects, as light does at glass.',
+		params: { potential: 'step', k0: 2, sigma: 8, start: -40, v0: 1.2, duration: 40, show: 'density' },
+		misconception: true
+	},
+	{
+		id: 'step-total-reflection',
+		label: 'A step above the packet energy',
+		summary:
+			'Energy 0.5 against a step of 1.2: the packet is reflected almost completely, after leaking a short way in.',
+		params: { potential: 'step', k0: 1, sigma: 8, start: -40, v0: 1.2, duration: 70, show: 'density' }
+	},
+	{
 		id: 'box',
 		label: 'A particle in a box',
 		summary: 'The packet bounces between hard walls.',

@@ -107,6 +107,21 @@ export const PRESETS: Preset<ProjectileParams>[] = [
 		misconception: true
 	},
 	{
+		id: 'linear-drag',
+		label: 'Linear drag (k = 0.5 per second)',
+		summary:
+			'Drag proportional to speed: 25 m/s at 40° lands at 28.3 m instead of the drag-free 62.7 m, and the exact solution is drawn. A fall under this drag levels off at g/k = 19.6 m/s.',
+		params: { speed: 25, angle: 40, height: 0, linear: 0.5, quadratic: 0, method: 'rk4' }
+	},
+	{
+		id: 'thrown-straight-up',
+		label: 'Thrown straight up at 100 m/s',
+		summary:
+			'With quadratic drag c = 0.006 the ball rises only 164 m (510 m without air) and comes back at 37.5 m/s, close to its terminal speed of 40.4 m/s, not the 100 m/s it left with.',
+		params: { speed: 100, angle: 90, height: 0, linear: 0, quadratic: 0.006, method: 'rk4' },
+		misconception: true
+	},
+	{
 		id: 'euler-large-step',
 		label: 'Euler with a large step',
 		summary: 'The same throw with Euler and a big dt: the ball goes too high and lands too far.',
